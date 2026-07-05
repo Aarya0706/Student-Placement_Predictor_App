@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Placement Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Placement Predictor</h1>
+        <p class="subtitle">Estimate placement chances using CGPA, skills & activity data</p>
+
+        <form action="/predict" method="POST" class="predict-form">
+            <div class="form-group">
+                <label>CGPA (0 - 10)</label>
+                <input type="number" step="0.01" min="0" max="10" name="CGPA" required
+                       value="{{ form.CGPA if form else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Communication Skills (0 - 10)</label>
+                <input type="number" step="1" min="0" max="10" name="Communication_Skills" required
+                       value="{{ form.Communication_Skills if form else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Resume Score (0 - 10)</label>
+                <input type="number" step="1" min="0" max="10" name="Resume_Score" required
+                       value="{{ form.Resume_Score if form else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Coding Score (0 - 10)</label>
+                <input type="number" step="1" min="0" max="10" name="Coding_Score" required
+                       value="{{ form.Coding_Score if form else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Placement Drive Attendance (%)</label>
+                <input type="number" step="1" min="0" max="100" name="Attendance" required
+                       value="{{ form.Attendance if form else '' }}">
+            </div>
+
+            <div class="form-group">
+                <label>Number of Internships</label>
+                <input type="number" step="1" min="0" max="10" name="Internships" required
+                       value="{{ form.Internships if form else '' }}">
+            </div>
+
+            <button type="submit">Predict Placement</button>
+        </form>
+
+        {% if result %}
+            {% if result.error %}
+                <div class="result error">Error: {{ result.error }}</div>
+            {% else %}
+                <div class="result {{ 'placed' if result.placed else 'not-placed' }}">
+                    <h2>{{ result.label }}</h2>
+                    <p>Confidence: {{ result.probability }}%</p>
+                </div>
+            {% endif %}
+        {% endif %}
+
+        <footer>Built with Flask &amp; scikit-learn · Containerized with Docker</footer>
+    </div>
+</body>
+</html>
